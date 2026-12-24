@@ -40,7 +40,8 @@ Contains functionality related to the application under test.
 
 Contains automated test scenarios and Cypress configuration.
 
-- `e2e/login.cy.js`: Contains the automated test scenarios.
+- `e2e/login.cy.js`: Login scenarios (successful, invalid credentials, and locked account).
+- `e2e/cart.cy.js`: Shopping cart scenario (removing a product).
 - `cypress.config.js`: Defines the Cypress configuration.
 - `support/`: Contains support files and shared commands.
 
