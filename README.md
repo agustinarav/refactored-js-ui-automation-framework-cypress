@@ -1,52 +1,112 @@
-# Cypress UI Automation – SauceDemo
+# Cypress UI Automation Framework
 
-This project was developed as part of the EPAM QA Automation specialization. It focuses on end-to-end UI test automation using Cypress and JavaScript.
+## Overview
 
-The test suite covers four scenarios on the SauceDemo e-commerce application:
+This project contains a refactored UI test automation framework developed with Cypress and JavaScript.
 
-- Successful login with valid credentials.
-- Login with invalid credentials.
-- Login with a locked-out user.
-- Removing a product from the shopping cart.
+The framework was designed to improve code organization, maintainability, and reusability by applying the Page Object Model pattern, Factory pattern, and software design principles.
 
-### Technologies and Tools
+The application under test is [SauceDemo](https://www.saucedemo.com/).
+
+## Technologies
 
 - JavaScript
 - Cypress
 - Bun
-- Git and GitHub
+- Node.js
 
-### Test Configuration
+## Project Structure
 
-- Cross-browser testing with Google Chrome, Mozilla Firefox, and Microsoft Edge.
-- Headless execution through Cypress CLI.
-- Base URL configuration.
-- Automated UI assertions and element interactions.
+The framework is organized into three main layers:
 
-### Installation
+### 1. Core Layer
 
-Clone the repository
-Navigate to the project directory
-Install dependencies
+Contains generic framework functionality that is not specific to the tested application.
 
-### How to Run Tests
+- `basePage.js`: Provides reusable page navigation functionality.
 
-Open Cypress Test Runner:
+### 2. Business Layer
+
+Contains functionality related to the application under test.
+
+- `pages/`
+  - `loginPage.js`: Handles login page interactions.
+  - `productListPage.js`: Handles product listing interactions.
+  - `cartPage.js`: Handles shopping cart interactions.
+- `factories/`
+  - `userFactory.js`: Creates test user objects with different credentials and account types.
+
+### 3. Tests Layer
+
+Contains automated test scenarios and Cypress configuration.
+
+- `e2e/login.cy.js`: Contains the automated test scenarios.
+- `cypress.config.js`: Defines the Cypress configuration.
+- `support/`: Contains support files and shared commands.
+
+## Design Patterns
+
+### Page Object Model (POM)
+
+Each application page is represented by a separate class that encapsulates its selectors and interactions.
+
+This separates test scenarios from page-specific implementation details and improves maintainability.
+
+### Factory Pattern
+
+The `UserFactory` provides predefined test user objects based on the requested user type.
+
+This centralizes test credentials and avoids repeating user data across test scenarios.
+
+## Design Principles
+
+- **DRY (Don't Repeat Yourself):** Reusable methods and centralized test data reduce code duplication.
+- **KISS (Keep It Simple, Stupid):** The framework uses straightforward classes and methods to keep the implementation easy to understand.
+- **YAGNI (You Aren't Gonna Need It):** Only the functionality required by the current tests has been implemented, avoiding unnecessary abstractions.
+
+## Automated Test Scenarios
+
+The framework covers the following scenarios:
+
+1. Successful login with valid credentials.
+2. Login attempt with invalid credentials.
+3. Login attempt with a locked user account.
+4. Removing a product from the shopping cart.
+
+## Installation
+
+Clone the repository:
 
 ```bash
-bunx cypress open
+git clone <repository-url>
 ```
+
+Navigate to the project directory:
+
+```bash
+cd <project-folder>
+```
+
+Install dependencies:
+
+```bash
+bun install
+```
+
+## Running Tests
 
 Run tests in headless mode:
 
 ```bash
-bunx cypress run
+bun run test
 ```
 
-Run tests in specific browsers:
+Open Cypress Test Runner:
 
 ```bash
-bunx cypress run --browser chrome
-bunx cypress run --browser firefox
-bunx cypress run --browser edge
+bun run cy:open
 ```
+
+## Application Under Test
+
+SauceDemo: https://www.saucedemo.com/
